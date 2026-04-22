@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Kurd RedM RP</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+
+    <!-- LOGIN OVERLAY -->
+    <div class="login-overlay active" id="login-overlay">
+        <div class="login-card">
+            <div class="admin-card-header" style="justify-content:center; border:none; margin-bottom:30px;">
+                <i class="fas fa-lock"></i>
+                <h3 style="font-size:32px;">ADMIN <span style="color:#f93838;">LOGIN</span></h3>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>USERNAME</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter Admin Username" required>
+                </div>
+                <div class="form-group">
+                    <label>PASSWORD</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter Admin Password"
+                        required>
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">
+                    <i class="fas fa-sign-in-alt"></i> VERIFY ACCESS
+                </button>
+                <p id="login-error"
+                    style="color:#f93838; font-size:12px; margin-top:15px; text-align:center; display:none; font-weight:700;">
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="admin-layout" id="admin-layout" style="display:none;">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="logo" style="margin-bottom:30px; border-bottom:1px solid var(--border); padding-bottom:20px;">
+                <i class="fas fa-shield-alt" style="color:var(--red); font-size:24px;"></i>
+                <div style="font-family:var(--font-heading); font-size:24px; color:#fff; line-height:1; margin-left:12px;">
+                    KURD <span style="color:var(--red);">CORE</span>
+                    <p style="font-size:10px; font-family:var(--font-body); color:var(--text-muted); letter-spacing:1px; margin-top:4px;">ADMINISTRATION</p>
+                </div>
+            </div>
+
+            <nav class="admin-tabs">
+                <div class="sidebar-label">OVERVIEW</div>
+                <button class="nav-btn active" data-tab="tab-dashboard">
+                    <i class="fas fa-chart-line"></i> ANALYTICS
+                </button>
+                <button class="nav-btn" data-tab="tab-server-status">
+                    <i class="fas fa-pulse"></i> LIVE STATUS
+                </button>
+                <button class="nav-btn" data-tab="tab-scoreboard">
+                    <i class="fas fa-trophy"></i> SCOREBOARD
+                </button>
+
+                <div class="sidebar-label">SITE CONTENT</div>
+                <button class="nav-btn" data-tab="tab-hero">
+                    <i class="fas fa-home"></i> HERO SECTION
+                </button>
+                <button class="nav-btn" data-tab="tab-site-settings">
+                    <i class="fas fa-globe"></i> GLOBAL SETTINGS
+                </button>
+                <button class="nav-btn" data-tab="tab-shop">
+                    <i class="fas fa-shopping-cart"></i> SHOP MANAGER
+                </button>
+                <button class="nav-btn" data-tab="tab-rules">
+                    <i class="fas fa-book"></i> RULES & POLICY
+                </button>
+                <button class="nav-btn" data-tab="tab-staff">
+                    <i class="fas fa-user-tie"></i> STAFF TEAM
+                </button>
+
+                <div class="sidebar-label">SERVER MGMT</div>
+                <button class="nav-btn" data-tab="tab-tournaments">
+                    <i class="fas fa-flag-checkered"></i> TOURNAMENTS
+                </button>
+                <button class="nav-btn" data-tab="tab-bracket-mgmt">
+                    <i class="fas fa-sitemap"></i> BRACKET MGMT
+                </button>
+                <button class="nav-btn" data-tab="tab-users">
+                    <i class="fas fa-users-cog"></i> USER DATABASE
+                </button>
+                <button class="nav-btn" data-tab="tab-alerts">
+                    <i class="fas fa-exclamation-circle"></i> SYSTEM ALERTS
+                </button>
+
+                <div class="sidebar-label">MANAGEMENT</div>
+                <button class="nav-btn" data-tab="tab-admin-mgmt" id="nav-admin-mgmt" style="display:none;">
+                    <i class="fas fa-user-shield"></i> ADMIN ACCOUNTS
+                </button>
+                <button class="nav-btn" data-tab="tab-profile">
+                    <i class="fas fa-user-circle"></i> MY PROFILE
+                </button>
+            </nav>
+
+            <div style="margin-top:auto; padding-top:20px; border-top:1px solid var(--border);">
+                <button class="nav-btn" id="logout-btn" style="color:var(--red);">
+                    <i class="fas fa-power-off"></i> SIGN OUT
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main-content">
+            <header class="admin-header" style="background:var(--bg-card); border-bottom:1px solid var(--border); border-radius:0; margin:-28px -32px 28px -32px; padding:20px 40px; box-shadow:none; backdrop-filter:none;">
+                <div style="display:flex; align-items:center; gap:20px;">
+                    <button id="mobile-toggle" class="mobile-toggle-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div style="display:flex; flex-direction:column;">
+                        <span style="font-size:10px; color:var(--text-muted); font-weight:700; letter-spacing:1px; text-transform:uppercase;">Administration / Dashboard</span>
+                    <h1 class="admin-header-title" id="page-title" style="font-size:32px; margin-top:4px;">
+                        SYSTEM <span style="color:var(--red);">ANALYTICS</span>
+                    </h1>
+                </div>
+                <div style="display:flex; gap:16px; align-items:center;">
+                    <a href="index.html" target="_blank" class="btn-primary" style="background:rgba(255,255,255,0.05); color:#fff; border:1px solid var(--border); text-decoration:none;">
+                        <i class="fas fa-external-link-alt"></i> VIEW SITE
+                    </a>
+                    <div id="sync-status" style="font-size:11px; color:var(--text-dim); display:flex; align-items:center; gap:8px; background:rgba(0,0,0,0.2); padding:8px 14px; border-radius:30px;">
+                        <i class="fas fa-circle" id="sync-indicator" style="color:#2ecc71; font-size:8px;"></i>
+                        SERVER: CONNECTED
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================ TAB: DASHBOARD ================ -->
+            <div id="tab-dashboard" class="admin-tab-content">
+                <div class="dashboard-metrics">
+                    <div class="metric-card">
+                        <div class="metric-icon"><i class="fas fa-users"></i></div>
+                        <div class="metric-info">
+                            <h4>PLAYERS</h4>
+                            <h2 id="dash-players-online">12</h2>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="color:#2ecc71;"><i class="fas fa-check-circle"></i></div>
+                        <div class="metric-info">
+                            <h4>ACCEPTED</h4>
+                            <h2 id="dash-tour-accepted">0</h2>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="color:#fde047;"><i class="fas fa-clock"></i></div>
+                        <div class="metric-info">
+                            <h4>PENDING</h4>
+                            <h2 id="dash-tour-pending">0</h2>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon" style="color:#f93838;"><i class="fas fa-gavel"></i></div>
+                        <div class="metric-info">
+                            <h4>RULES</h4>
+                            <h2 id="dash-rules-count">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-terminal"></i>
+                            <h3>SYSTEM CONSOLE</h3>
+                        </div>
+                        <div class="system-console" id="admin-console"
+                            style="min-height:300px; max-height:300px; overflow-y:auto; background:rgba(0,0,0,0.6); padding:15px; font-family:monospace; font-size:12px; border-radius:15px; color:#888; border: 1px solid var(--border);">
+                            <span class="console-line system">[SYSTEM] Root access established.</span>
+                            <span class="console-line net">[NETWORK] Awaiting handshake...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-history"></i>
+                            <h3>RECENT ACTIVITY</h3>
+                        </div>
+                        <div id="recent-activity-list" style="max-height:300px; overflow-y:auto;">
+                            <!-- Activity logs here -->
+                            <div class="admin-list-item"><strong>Admin Dilon</strong> logged in from IP 1.2.3.4</div>
+                            <div class="admin-list-item"><strong>Server</strong> Database backup completed.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: SERVER STATUS ================ -->
+            <div id="tab-server-status" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h3>LIVE TELEMETRY</h3>
+                        </div>
+                        <div class="stat-row" style="margin-bottom:20px;">
+                            <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:10px;">FPS (SERVER)</label>
+                            <div style="height:8px; background:rgba(0,0,0,0.5); border-radius:10px; overflow:hidden;">
+                                <div id="fps-bar" style="width:90%; height:100%; background:var(--red); box-shadow:0 0 10px var(--red-glow);"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row">
+                            <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:10px;">RAM USAGE</label>
+                            <div style="height:8px; background:rgba(0,0,0,0.5); border-radius:10px; overflow:hidden;">
+                                <div id="ram-bar" style="width:45%; height:100%; background:#2ecc71; box-shadow:0 0 10px rgba(46,204,113,0.3);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-network-wired"></i>
+                            <h3>NETWORK OVERVIEW</h3>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                            <span>LATENCY</span>
+                            <span style="color:#2ecc71;">12ms</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                            <span>PACKET LOSS</span>
+                            <span style="color:#2ecc71;">0.001%</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <span>BANDWIDTH</span>
+                            <span>120 Mbps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: SCOREBOARD ================ -->
+            <div id="tab-scoreboard" class="admin-tab-content" style="display:none;">
+                <div class="admin-card">
+                    <div class="admin-card-header" style="justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-list-ol"></i>
+                            <h3>TOP PLAYERS / CLANS</h3>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                             <button class="btn-primary" style="padding:8px 15px; font-size:11px;"><i class="fas fa-sync"></i> REFRESH</button>
+                        </div>
+                    </div>
+                    
+                    <table style="width:100%; border-collapse: collapse; margin-top:20px; color:var(--text-2);">
+                        <thead>
+                            <tr style="text-align:left; border-bottom:1px solid var(--border);">
+                                <th style="padding:15px;">RANK</th>
+                                <th style="padding:15px;">NAME</th>
+                                <th style="padding:15px;">KILLS</th>
+                                <th style="padding:15px;">DEATHS</th>
+                                <th style="padding:15px;">K/D</th>
+                                <th style="padding:15px;">MONEY</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scoreboard-body">
+                            <!-- Players list here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================ TAB: USER MANAGEMENT ================ -->
+            <div id="tab-users" class="admin-tab-content" style="display:none;">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <i class="fas fa-users"></i>
+                        <h3>ACTIVE USERS</h3>
+                    </div>
+                    <div id="users-list-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:20px;">
+                        <!-- User cards here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: LOGO & DESIGN ================ -->
+            <div id="tab-logo" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-image"></i>
+                            <h3>SITE BRANDING</h3>
+                        </div>
+                        <div style="text-align:center; padding:30px; background:rgba(0,0,0,0.1); border:1px solid var(--border); border-radius:20px; margin-bottom:20px;">
+                            <img id="current-server-logo" src="https://placehold.co/150x150/111/f93838?text=LOGO" style="max-height:120px;" alt="Logo" onerror="this.src='https://placehold.co/150x150/111/f93838?text=LOGO'">
+                        </div>
+                        <div class="form-group">
+                            <label>PRIMARY LOGO URL</label>
+                            <input type="text" id="logo-path-input" class="form-control" value="">
+                        </div>
+                        <div class="form-group">
+                            <label>FAVICON URL</label>
+                            <input type="text" id="favicon-path-input" class="form-control" value="favicon.ico">
+                        </div>
+                        <button class="btn-primary" style="width:100%;"><i class="fas fa-check"></i> SAVE BRANDING</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: HERO & STATS ================ -->
+            <div id="tab-hero" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-edit"></i>
+                            <h3>HERO SECTION CONTENT</h3>
+                        </div>
+                        <form id="hero-form">
+                            <div class="form-group">
+                                <label>TOP WELCOME TITLE</label>
+                                <input type="text" id="hero-top-title" class="form-control" placeholder="WELCOME TO">
+                            </div>
+                            <div class="form-group">
+                                <label>MAIN HIGHLIGHT TITLE</label>
+                                <input type="text" id="hero-highlight-title" class="form-control"
+                                    placeholder="KURD REDM">
+                            </div>
+                            <div class="form-group">
+                                <label>HERO SUBTITLE / DESCRIPTION</label>
+                                <textarea id="hero-subtitle" class="form-control"
+                                    placeholder="Experience the most immersive..."></textarea>
+                            </div>
+                            <div class="admin-grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label>CTA BUTTON TEXT</label>
+                                    <input type="text" id="hero-btn-1-text" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label>CTA BUTTON LINK</label>
+                                    <input type="text" id="hero-btn-1-link" class="form-control">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-save"></i> UPDATE HERO CONTENT
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>FRONT-PAGE STATISTICS</h3>
+                        </div>
+                        <p style="font-size:12px; color:var(--text-muted); margin-bottom:20px;">These stats appear in the hero section overlay.</p>
+                        <form id="stats-form">
+                            <div class="admin-grid" style="grid-template-columns: 1fr 1fr; gap:12px;">
+                                <div class="form-group"><label>JOBS</label><input type="text" id="stat-jobs" class="form-control"></div>
+                                <div class="form-group"><label>SCRIPTS</label><input type="text" id="stat-scripts" class="form-control"></div>
+                                <div class="form-group"><label>MEMBERS</label><input type="text" id="stat-members" class="form-control"></div>
+                                <div class="form-group"><label>POLICE</label><input type="text" id="stat-police" class="form-control"></div>
+                                <div class="form-group"><label>MEDICS</label><input type="text" id="stat-medics" class="form-control"></div>
+                                <div class="form-group"><label>GANGS</label><input type="text" id="stat-gangs" class="form-control"></div>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-sync"></i> REFRESH STATS
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: GLOBAL SETTINGS ================ -->
+            <div id="tab-site-settings" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-tools"></i>
+                            <h3>SITE CONFIGURATION</h3>
+                        </div>
+                        <form id="global-settings-form">
+                            <div class="form-group">
+                                <label>SERVER PLAY BUTTON (CFX RE ID / LINK)</label>
+                                <input type="text" id="config-server-link" class="form-control" placeholder="redm://connect/q9zjkp">
+                            </div>
+                            <div class="form-group">
+                                <label>DISCORD INVITE LINK</label>
+                                <input type="text" id="config-discord-link" class="form-control" placeholder="https://discord.gg/yourlink">
+                            </div>
+                            <div class="form-group">
+                                <label>ANNOUNCEMENT TICKER TEXT</label>
+                                <input type="text" id="config-announcement" class="form-control" placeholder="System maintenance at 12:00 PM...">
+                            </div>
+                            <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+                                <input type="checkbox" id="config-show-ticker">
+                                <label style="margin-bottom:0;">ENABLE ANNOUNCEMENT TICKER</label>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%; margin-top:20px;">
+                                <i class="fas fa-save"></i> SAVE CONFIGURATION
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>TUTORIAL / HOW TO JOIN</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>STEP 1 TITLE</label>
+                            <input type="text" id="join-step-1-title" class="form-control" value="DOWNLOAD REDM">
+                        </div>
+                        <div class="form-group">
+                            <label>STEP 1 DESCRIPTION</label>
+                            <textarea id="join-step-1-desc" class="form-control">First, make sure you have Red Dead Redemption 2 installed...</textarea>
+                        </div>
+                        <p style="font-size:11px; color:var(--text-muted);">Steps 2-4 follow similar structure. Editing first step for preview.</p>
+                        <button class="btn-primary" style="width:100%;"><i class="fas fa-edit"></i> UPDATE TUTORIAL</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: TOURNAMENTS ================ -->
+            <div id="tab-tournaments" class="admin-tab-content" style="display:none;">
+                <div class="admin-card">
+                    <div class="admin-card-header" style="justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-trophy"></i>
+                            <h3>TOURNAMENT REGISTRATIONS</h3>
+                        </div>
+                        <button id="btn-refresh-tour" class="btn-primary" style="padding:10px 20px; font-size:12px;">
+                            <i class="fas fa-sync-alt"></i> SYNC REGISTRATIONS
+                        </button>
+                    </div>
+                    <div id="admin-tournaments-list" style="max-height:800px; overflow-y:auto; padding: 10px;">
+                        <!-- JS loads items here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: BRACKET MANAGEMENT ================ -->
+            <div id="tab-bracket-mgmt" class="admin-tab-content" style="display:none;">
+                <div class="admin-card" style="margin-bottom:20px;">
+                    <div class="admin-card-header" style="justify-content:space-between;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-random"></i>
+                            <h3>BRACKET GENERATOR</h3>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button id="btn-shuffle-teams" class="btn-primary"
+                                style="background:#f39c12; border:none; padding:10px 15px;">
+                                <i class="fas fa-shuffle"></i> SHUFFLE & GENERATE GROUPS
+                            </button>
+                            <button id="btn-reset-bracket" class="btn-primary"
+                                style="background:#e74c3c; border:none; padding:10px 15px;">
+                                <i class="fas fa-trash"></i> WIPE BRACKET
+                            </button>
+                        </div>
+                    </div>
+                    <div style="padding:20px; color:rgba(255,255,255,0.5); font-size:13px;">
+                        <i class="fas fa-info-circle"></i> This will take all "ACCEPTED" teams and distribute them
+                        randomly into the initial bracket rounds.
+                    </div>
+                </div>
+
+                <div id="admin-bracket-list"
+                    style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;">
+                    <!-- JS loads match controls here -->
+                    <div style="grid-column: 1 / -1; text-align:center; padding:50px; color:#555;">
+                        NO ACTIVE BRACKET DATA. CLICK "SHUFFLE" TO BEGIN.
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- ================ TAB: RULES ================ -->
+            <div id="tab-rules" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>ADD NEW RULE</h3>
+                        </div>
+                        <form id="rule-form">
+                            <div class="form-group">
+                                <label>RULE TITLE</label>
+                                <input type="text" id="rule-title" class="form-control" placeholder="e.g. RDM - Random Deathmatch">
+                            </div>
+                            <div class="admin-grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label>CATEGORY</label>
+                                    <select id="rule-cat" class="form-control">
+                                        <option value="GENERAL">GENERAL</option>
+                                        <option value="ROLEPLAY">ROLEPLAY</option>
+                                        <option value="CRIMES">CRIMES & ROBBERY</option>
+                                        <option value="VEHICLES">VEHICLES</option>
+                                        <option value="FACTIONS">FACTIONS</option>
+                                        <option value="OTHER">OTHER</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>SEVERITY</label>
+                                    <select id="rule-severity" class="form-control">
+                                        <option value="low">LOW</option>
+                                        <option value="medium">MEDIUM</option>
+                                        <option value="high">HIGH</option>
+                                        <option value="critical">CRITICAL</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>RULE CONTENT</label>
+                                <textarea id="rule-desc" class="form-control" placeholder="Describe the rule and punishment..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-plus"></i> ADD TO DATABASE</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-list"></i>
+                            <h3>EXISTING RULES</h3>
+                        </div>
+                        <div id="admin-rules-list" style="max-height:400px; overflow-y:auto;">
+                            <!-- Rules dynamic list -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: SHOP ================ -->
+            <div id="tab-shop" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>ADD SHOP ITEM</h3>
+                        </div>
+                        <form id="shop-form">
+                            <div class="form-group">
+                                <label>ITEM NAME</label>
+                                <input type="text" id="shop-title" class="form-control" placeholder="e.g. ULTIMATE VIP">
+                            </div>
+                            <div class="admin-grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label>PRICE ($)</label>
+                                    <input type="text" id="shop-price" class="form-control" placeholder="25.00">
+                                </div>
+                                <div class="form-group">
+                                    <label>CATEGORY</label>
+                                    <select id="shop-cat" class="form-control">
+                                        <option value="VIP">VIP PACKS</option>
+                                        <option value="COINS">SERVER COINS</option>
+                                        <option value="VEHICLES">CUSTOM VEHICLES</option>
+                                        <option value="WEAPONS">WEAPON SKINS</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-grid" style="grid-template-columns: 1fr 1fr; gap:15px;">
+                                <div class="form-group">
+                                    <label>ITEM IMAGE (UPLOAD)</label>
+                                    <input type="file" id="shop-image-file" class="form-control" accept="image/*">
+                                    <input type="hidden" id="shop-image-path">
+                                    <div id="shop-img-preview-wrap" style="margin-top:10px; display:none;">
+                                        <img id="shop-img-preview" src="" style="width:100%; height:80px; object-fit:cover; border-radius:8px; border:1px solid var(--border);">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>DISCOUNT (%)</label>
+                                    <input type="number" id="shop-discount" class="form-control" placeholder="0" min="0" max="100" value="0">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>DESCRIPTION</label>
+                                <textarea id="shop-desc" class="form-control" placeholder="What does this item give the player?"></textarea>
+                            </div>
+                            <input type="hidden" id="shop-edit-id" value="">
+                            <div style="display:flex; gap:10px;">
+                                <button type="submit" id="shop-submit-btn" class="btn-primary" style="flex:1;"><i class="fas fa-plus"></i> ADD TO SHOP</button>
+                                <button type="button" id="shop-cancel-btn" class="btn-primary" style="display:none; background:#555; flex:1;"><i class="fas fa-times"></i> CANCEL</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-store"></i>
+                            <h3>CURRENT INVENTORY</h3>
+                        </div>
+                        <div id="admin-shop-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: STAFF ================ -->
+            <div id="tab-staff" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>ADD STAFF MEMBER</h3>
+                        </div>
+                        <form id="staff-form">
+                            <div class="form-group">
+                                <label>NICKNAME / DISCORD NAME</label>
+                                <input type="text" id="staff-name" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>ROLE</label>
+                                <select id="staff-role" class="form-control">
+                                    <option value="OWNER">OWNER</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                    <option value="MODERATOR">MODERATOR</option>
+                                    <option value="SUPPORT">SUPPORT</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>AVATAR URL</label>
+                                <input type="text" id="staff-avatar" class="form-control" placeholder="https://api.dicebear.com/7.x/avataaars/svg?seed=Dilon">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%;">ADD MEMBER</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-users-shield"></i>
+                            <h3>STAFF ROSTER</h3>
+                        </div>
+                        <div id="admin-staff-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: ADMIN MANAGEMENT ================ -->
+            <div id="tab-admin-mgmt" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-user-plus"></i>
+                            <h3 id="admin-form-title">CREATE NEW ADMIN</h3>
+                        </div>
+                        <form id="admin-mgmt-form">
+                            <input type="hidden" id="mgmt-admin-id">
+                            <div class="form-group">
+                                <label>USERNAME</label>
+                                <input type="text" id="mgmt-admin-user" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>PASSWORD (Leave empty to keep current if editing)</label>
+                                <input type="password" id="mgmt-admin-pass" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>ROLE</label>
+                                <select id="mgmt-admin-role" class="form-control">
+                                    <option value="admin">Standard Admin</option>
+                                    <option value="superadmin">Super Admin</option>
+                                </select>
+                            </div>
+                            <div style="display:flex; gap:10px;">
+                                <button type="submit" class="btn-primary" style="flex:1;">SAVE ACCOUNT</button>
+                                <button type="button" id="mgmt-admin-cancel" class="btn-primary" style="background:#555; display:none;">CANCEL</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-list-ul"></i>
+                            <h3>ADMIN ACCOUNTS</h3>
+                        </div>
+                        <div id="admin-accounts-list">
+                            <!-- List of admins here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================ TAB: MY PROFILE ================ -->
+            <div id="tab-profile" class="admin-tab-content" style="display:none;">
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-key"></i>
+                            <h3>CHANGE MY PASSWORD</h3>
+                        </div>
+                        <form id="profile-password-form">
+                            <div class="form-group">
+                                <label>NEW PASSWORD</label>
+                                <input type="password" id="profile-new-pass" class="form-control" required minlength="6">
+                            </div>
+                            <div class="form-group">
+                                <label>CONFIRM PASSWORD</label>
+                                <input type="password" id="profile-confirm-pass" class="form-control" required minlength="6">
+                            </div>
+                            <button type="submit" class="btn-primary" style="width:100%;">UPDATE PASSWORD</button>
+                        </form>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-card-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>ACCOUNT INFO</h3>
+                        </div>
+                        <div style="padding:20px; background:rgba(255,255,255,0.05); border-radius:15px; border:1px solid var(--border);">
+                            <div style="margin-bottom:15px;">
+                                <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:5px;">CURRENT USERNAME</label>
+                                <span id="profile-display-username" style="font-size:18px; font-weight:700;">-</span>
+                            </div>
+                            <div>
+                                <label style="display:block; font-size:10px; color:var(--text-muted); margin-bottom:5px;">YOUR ROLE</label>
+                                <span id="profile-display-role" class="severity-badge" style="background:var(--red);">SUPER ADMIN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ICON PICKER MODAL -->
+    <div class="icon-picker-overlay" id="icon-picker-overlay" style="display:none;">
+        <div class="icon-picker-container">
+            <div class="icon-picker-header">
+                <h3>SELECT ICON</h3>
+                <button class="close-picker"
+                    onclick="document.getElementById('icon-picker-overlay').style.display='none'">&times;</button>
+            </div>
+            <div class="icon-picker-grid" id="icon-picker-grid"></div>
+        </div>
+    </div>
+
+    <script src="js/admin.js?v=2.0"></script>
+</body>
+
+</html>

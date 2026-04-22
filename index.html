@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurd RedM RP - Best Kurdish Red Dead Roleplay Server</title>
+    <meta name="description"
+        content="Join Kurd RedM RP — the top Kurdish Red Dead Redemption 2 roleplay server. Experience immersive RP, unique jobs, active staff & a thriving community.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Global Background Elements -->
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-particles" id="hero-particles"></div>
+    <div class="grain-overlay"></div>
+
+    <!-- Announcement Ticker -->
+    <div id="announcement-container" class="announcement-ticker" dir="auto"
+        style="display:none; position:fixed; top:0; width:100%; z-index:1001;">
+        <div class="announcement-ticker-content" id="announcement-text"></div>
+    </div>
+
+    <!-- ================================================ -->
+    <!--                     NAVBAR                       -->
+    <!-- ================================================ -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <div class="logo-icon-wrap">
+                        <i class="fas fa-horse"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>KURD <span>REDM</span></h1>
+                        <p>ROLE PLAY RED DEAD</p>
+                    </div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-btn active" data-target="home">
+                    <i class="fas fa-home"></i> HOME
+                </a>
+                <a href="#server" class="nav-btn" data-target="server">
+                    <i class="fas fa-server"></i> SERVER INFO
+                </a>
+                <a href="#shop" class="nav-btn" data-target="shop">
+                    <i class="fas fa-shopping-cart"></i> SHOP
+                </a>
+                <a href="#staff" class="nav-btn" data-target="staff">
+                    <i class="fas fa-shield-halved"></i> STAFF
+                </a>
+                <a href="#rules" class="nav-btn" data-target="rules">
+                    <i class="fas fa-gavel"></i> RULES
+                </a>
+            </div>
+            <div class="nav-actions">
+                <a href="https://discord.gg/yourlink" target="_blank" class="btn-discord" title="Join Discord">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="redm://connect/q9zjkp" class="btn-primary" style="text-decoration: none;">
+                    <i class="fas fa-play"></i> START PLAYING
+                </a>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================================================ -->
+    <!--                   HOME / HERO                    -->
+    <!-- ================================================ -->
+    <section id="home" class="active-section hero-section" dir="auto">
+        <div class="hero-content">
+            <h1 class="hero-title" id="hero-main-title">
+                WELCOME TO<br>
+                <span class="hero-title-highlight" id="hero-highlight">KURD REDM</span><br>
+                ROLEPLAY
+            </h1>
+            <p class="hero-subtitle" id="hero-main-subtitle">
+                Experience the most immersive Kurdish Red Dead Redemption 2 roleplay server.<br>
+                Create your story, build your legacy, and live the Wild West.
+            </p>
+            <div class="hero-btns" id="hero-btns-container" style="justify-content:center;">
+                <a href="redm://connect/q9zjkp" id="hero-btn-primary" class="btn-primary btn-xl"
+                    style="text-decoration:none;">
+                    <i class="fas fa-horse"></i> JOIN SERVER NOW
+                </a>
+                <a href="tournament.html" class="btn-primary btn-xl"
+                    style="background: linear-gradient(135deg, #f1c40f, #f39c12); border:none; text-decoration:none;">
+                    <i class="fas fa-trophy"></i> TOURNAMENT REGISTER
+                </a>
+            </div>
+            <div class="hero-stats-row" id="hero-stats-container" style="justify-content:center;">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!--                  SERVER INFO                     -->
+    <!-- ================================================ -->
+    <section id="server" style="display: none;" dir="auto">
+        <div class="section-header-wrapper">
+            <div class="watermark-text" id="watermark-bg-left">LIVE STATS</div>
+            <h2 class="section-title">SERVER <span>STATUS</span></h2>
+        </div>
+
+        <div class="server-stats-grid" id="server-stats-grid-container">
+            <!-- Server stats cards will be dynamically loaded via JS -->
+            <div style="grid-column: 1 / -1; text-align: center; color: #888; padding: 40px;">
+                <i class="fas fa-spinner fa-spin"
+                    style="font-size: 32px; color: var(--primary-purple); margin-bottom: 20px;"></i>
+                <p>CONNECTING TO SERVER API...</p>
+            </div>
+        </div>
+
+        <div class="section-header-wrapper" style="margin-top: 80px;">
+            <div class="watermark-text" id="watermark-bg-right">TUTORIAL</div>
+            <h2 class="section-title">HOW TO <span>JOIN</span>?</h2>
+        </div>
+
+        <div class="how-to-join-grid">
+            <div class="join-step-card">
+                <div class="step-num">01</div>
+                <div class="step-icon"><i class="fas fa-download"></i></div>
+                <h3>DOWNLOAD REDM</h3>
+                <p>First, make sure you have Red Dead Redemption 2 installed and legitimately owned. Then, download the
+                    RedM client from their official website.</p>
+                <a href="https://redm.net/" target="_blank" class="step-link">redm.net <i
+                        class="fas fa-external-link-alt"></i></a>
+            </div>
+
+            <div class="join-step-card">
+                <div class="step-num">02</div>
+                <div class="step-icon"><i class="fas fa-plug"></i></div>
+                <h3>CONNECT TO SERVER</h3>
+                <p>Open RedM and click F8 to open the console, type <code>connect cfx.re/join/YOURID</code> and hit
+                    enter. Alternatively, use the button below!</p>
+                <a href="redm://connect/q9zjkp" class="btn-primary"
+                    style="margin-top: 15px; width: 100%; justify-content: center; text-decoration: none;">
+                    <i class="fas fa-play"></i> CONNECT DIRECTLY
+                </a>
+            </div>
+
+            <div class="join-step-card">
+                <div class="step-num">03</div>
+                <div class="step-icon"><i class="fas fa-id-card"></i></div>
+                <h3>CREATE CHARACTER</h3>
+                <p>Once you load in, you will be prompted to create your character! Customize your face, clothes, and
+                    choose your initial path in the server. Be sure to read the rules first!</p>
+            </div>
+
+            <div class="join-step-card">
+                <div class="step-num">04</div>
+                <div class="step-icon"><i class="fab fa-discord"></i></div>
+                <h3>JOIN DISCORD</h3>
+                <p>Stay connected with the community! Get server announcements, find partners for RP, report bugs, and
+                    get support from our active staff team.</p>
+                <a href="https://discord.gg/yourlink" target="_blank" class="step-link step-link-discord">
+                    <i class="fab fa-discord"></i> discord.gg/kurdredm
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!--                     SHOP                         -->
+    <!-- ================================================ -->
+    <section id="shop" style="display: none;" dir="auto">
+        <div class="section-header-wrapper">
+            <div class="watermark-text" id="watermark-bg-left">STORE</div>
+            <h2 class="section-title">SERVER <span>SHOP</span></h2>
+            <p class="section-subtitle">Support our server and get exclusive digital items</p>
+        </div>
+
+        <div class="shop-grid" id="main-shop-grid">
+            <!-- Loaded dynamically from Admin via JS -->
+            <div class="shop-card premium-card">
+                <div class="card-glow"></div>
+                <div class="item-img-wrap">
+                    <img src="https://placehold.co/400x250/111/f93838?text=VIP+PACK" alt="Item">
+                    <span class="item-category">VIP</span>
+                </div>
+                <div class="item-info">
+                    <h3>ULTIMATE VIP PLUS</h3>
+                    <p>Get exclusive access to private cars, custom tags, and prioritized queue placement.</p>
+                    <div class="item-footer">
+                        <span class="item-price">25.00 <small>$</small></span>
+                        <a href="https://discord.gg/yourlink" target="_blank" class="btn-buy">
+                            <i class="fas fa-cart-plus"></i> BUY NOW
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!--                   STAFF TEAM                     -->
+    <!-- ================================================ -->
+    <section id="staff" style="display: none;" dir="auto">
+        <div class="section-header-wrapper">
+            <div class="watermark-text">THE TEAM</div>
+            <h2 class="section-title">STAFF <span>TEAM</span></h2>
+            <p class="section-subtitle">Our dedicated team keeping the server safe and fun</p>
+        </div>
+
+        <div class="staff-roles-bar">
+            <button class="staff-filter-btn active" data-role="ALL"><i class="fas fa-layer-group"></i> ALL</button>
+            <button class="staff-filter-btn" data-role="OWNER"><i class="fas fa-crown"></i> OWNER</button>
+            <button class="staff-filter-btn" data-role="ADMIN"><i class="fas fa-shield-halved"></i> ADMIN</button>
+            <button class="staff-filter-btn" data-role="MODERATOR"><i class="fas fa-gavel"></i> MODERATOR</button>
+            <button class="staff-filter-btn" data-role="SUPPORT"><i class="fas fa-headset"></i> SUPPORT</button>
+        </div>
+
+        <div class="staff-grid" id="main-staff-grid">
+            <!-- Loaded dynamically from Admin via JS -->
+        </div>
+
+        <!-- Want to join staff -->
+        <div class="staff-cta-box">
+            <div class="staff-cta-icon"><i class="fas fa-hands-helping"></i></div>
+            <div class="staff-cta-text">
+                <h3>WANT TO JOIN OUR TEAM?</h3>
+                <p>We're always looking for dedicated players to help our community grow. Apply on our Discord server!
+                </p>
+            </div>
+            <a href="https://discord.gg/yourlink" target="_blank" class="btn-primary"
+                style="text-decoration:none; white-space:nowrap;">
+                <i class="fab fa-discord"></i> APPLY NOW
+            </a>
+        </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!--                    RULES                         -->
+    <!-- ================================================ -->
+    <section id="rules" style="display: none;" dir="auto">
+        <div class="section-header-wrapper">
+            <div class="watermark-text">SERVER RULES</div>
+            <h2 class="section-title">SERVER <span>RULES</span></h2>
+            <p class="section-subtitle">Read and follow all rules to ensure a fair and fun experience for everyone</p>
+        </div>
+
+        <div class="tools-container">
+            <div style="position: relative;">
+                <input type="text" id="rule-search" class="search-input"
+                    placeholder="Search rules (e.g. RDM, combat...)">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="category-filters" id="category-filters">
+                <!-- Filter buttons injected by JS -->
+            </div>
+        </div>
+
+        <div class="rules-container" id="rules-container">
+            <!-- Rules cards injected by JS -->
+        </div>
+    </section>
+
+
+    <!-- ================================================ -->
+    <!--                    FOOTER                        -->
+    <!-- ================================================ -->
+    <footer class="main-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon-wrap">
+                        <i class="fas fa-horse"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>KURD <span>REDM</span></h1>
+                        <p>ROLE PLAY RED DEAD</p>
+                    </div>
+                </div>
+                <p class="footer-desc">The premier Kurdish Red Dead Redemption 2 roleplay experience. Join the Wild
+                    West, create your story.</p>
+                <div class="footer-socials">
+                    <a href="https://discord.gg/yourlink" target="_blank" class="footer-social-btn discord"><i
+                            class="fab fa-discord"></i></a>
+                    <a href="#" class="footer-social-btn instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer-social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-links-col">
+                <h4>NAVIGATION</h4>
+                <a href="#" data-target="home" class="footer-nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="#" data-target="server" class="footer-nav-link"><i class="fas fa-server"></i> Server Info</a>
+                <a href="#" data-target="shop" class="footer-nav-link"><i class="fas fa-shopping-cart"></i> Store</a>
+                <a href="#" data-target="staff" class="footer-nav-link"><i class="fas fa-shield-halved"></i> Staff
+                    Team</a>
+                <a href="#" data-target="rules" class="footer-nav-link"><i class="fas fa-gavel"></i> Rules</a>
+            </div>
+            <div class="footer-links-col">
+                <h4>QUICK JOIN</h4>
+                <a href="redm://connect/q9zjkp" class="footer-nav-link"><i class="fas fa-play"></i> Connect to
+                    Server</a>
+                <a href="https://redm.net/" target="_blank" class="footer-nav-link"><i class="fas fa-download"></i>
+                    Download RedM</a>
+                <a href="https://discord.gg/yourlink" target="_blank" class="footer-nav-link"><i
+                        class="fab fa-discord"></i> Join Discord</a>
+                <a href="admindilon.html" class="footer-nav-link"><i class="fas fa-cog"></i> Admin Panel</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 <strong>Kurd RedM RP</strong>. All rights reserved.</p>
+            <p>Built with <i class="fas fa-heart" style="color: var(--primary-purple);"></i> for the Kurdish community
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Admin Button -->
+    <div class="admin-fab">
+        <span class="admin-fab-tooltip">ADMIN PANEL</span>
+        <a href="admindilon.html" class="admin-fab-btn" title="Admin Panel">
+            <i class="fas fa-user-shield"></i>
+        </a>
+    </div>
+
+    <!-- Shop Modal Overlay -->
+    <div id="shop-modal-overlay" class="shop-modal-overlay">
+        <div class="shop-modal-container">
+            <button class="shop-modal-close" id="close-shop-modal"><i class="fas fa-times"></i></button>
+            <div class="shop-modal-content">
+                <div class="shop-modal-image">
+                    <img id="modal-item-img" src="" alt="Item Large">
+                    <div class="modal-item-badge" id="modal-item-cat">VIP</div>
+                </div>
+                <div class="shop-modal-details">
+                    <div class="modal-header-meta">OFFICIAL STORE ITEM</div>
+                    <h2 id="modal-item-title">ITEM NAME</h2>
+                    <div class="modal-price-tag" id="modal-item-price">0.00 $</div>
+                    
+                    <div class="modal-description-box">
+                        <h4>ITEM DESCRIPTION</h4>
+                        <p id="modal-item-desc">Loading description...</p>
+                    </div>
+
+                    <div class="modal-perks-list">
+                        <div class="perk-item"><i class="fas fa-check-circle"></i> Instant Activation</div>
+                        <div class="perk-item"><i class="fas fa-check-circle"></i> Permanent Access</div>
+                        <div class="perk-item"><i class="fas fa-check-circle"></i> Support Included</div>
+                    </div>
+
+                    <a href="https://discord.gg/yourlink" target="_blank" class="btn-primary" style="width:100%; justify-content:center; padding:18px;">
+                        <i class="fas fa-shopping-cart"></i> CONTINUE TO PURCHASE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=2.0"></script>
+</body>
+
+</html>

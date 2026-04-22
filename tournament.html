@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Center | Kurd RedM RP</title>
+    <meta name="description"
+        content="Join the ultimate RedM Tournament. Register your clan and compete for the championship.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Teko:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/premium.css">
+    <link rel="stylesheet" href="css/tournament.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="tournament-body premium-theme">
+    <!-- Animated Background -->
+    <div class="hero-bg-overlay"></div>
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <header class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="logo-link">
+                <div class="logo">
+                    <div class="nav-logo-icon">
+                        <i class="fas fa-horse-head"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>KURD <span>REDM</span></h1>
+                        <p>TOURNAMENT CENTER</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Mobile Toggle -->
+            <button id="mobile-toggle" class="tourney-mobile-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i> BACK TO HOME
+                </a>
+                <a href="#" class="nav-link active" data-tab="register">
+                    <i class="fas fa-edit"></i> REGISTRATION
+                </a>
+                <a href="#" class="nav-link" data-tab="teams">
+                    <i class="fas fa-users-viewfinder"></i> ACTIVE TEAMS
+                </a>
+                <a href="#" class="nav-link" data-tab="bracket">
+                    <i class="fas fa-sitemap"></i> BRACKET
+                </a>
+            </nav>
+            <div class="nav-cta">
+                <a href="https://discord.gg/yourlink" target="_blank" class="btn-discord-circle">
+                    <i class="fab fa-discord"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="tourney-container">
+
+        <!-- Registration Form -->
+        <section id="register" class="registration-panel tab-content">
+            <div class="panel-header">
+                <div class="watermark">REGISTER</div>
+                <h2 class="panel-title">CLAN <span>ENTRY FORM</span></h2>
+                <p class="panel-desc">All fields are mandatory. Ensure the accuracy of your roster before submission.
+                </p>
+            </div>
+
+            <div class="form-card glass-panel">
+                <form id="tournament-form" class="tournament-grid-form">
+
+                    <!-- Basic Info -->
+                    <div class="form-section full">
+                        <h3><i class="fas fa-shield-halved"></i> CLAN FUNDAMENTALS</h3>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>CLAN NAME</label>
+                        <div class="input-field">
+                            <i class="fas fa-id-badge"></i>
+                            <input type="text" id="clan_name" placeholder="Enter Full Clan Name" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>LEADER NAME</label>
+                        <div class="input-field">
+                            <i class="fas fa-crown"></i>
+                            <input type="text" id="owner_name" placeholder="Clan Leader Discord/In-game Name" required>
+                        </div>
+                    </div>
+
+                    <!-- Roster -->
+                    <div class="form-section full">
+                        <h3><i class="fas fa-users"></i> ACTIVE ROSTER (3 PLAYERS)</h3>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>MEMBER 1</label>
+                        <div class="input-field">
+                            <i class="fas fa-user-shield"></i>
+                            <input type="text" id="member_1" placeholder="First Active Player" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>MEMBER 2</label>
+                        <div class="input-field">
+                            <i class="fas fa-user-shield"></i>
+                            <input type="text" id="member_2" placeholder="Second Active Player" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>MEMBER 3</label>
+                        <div class="input-field">
+                            <i class="fas fa-user-shield"></i>
+                            <input type="text" id="member_3" placeholder="Third Active Player" required>
+                        </div>
+                    </div>
+
+                    <div class="input-wrap">
+                        <label>RESERVE PLAYER</label>
+                        <div class="input-field">
+                            <i class="fas fa-user-plus"></i>
+                            <input type="text" id="reserve_name" placeholder="Substitute Player" required>
+                        </div>
+                    </div>
+
+                    <div class="form-footer full">
+                        <button type="submit" class="btn-submit-tourney" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> SUBMIT REGISTRATION
+                        </button>
+                    </div>
+                </form>
+
+                <div id="form-msg" class="notification"></div>
+            </div>
+        </section>
+
+        <!-- Active Teams Grid -->
+        <section id="teams" class="teams-panel tab-content" style="display: none;">
+            <div class="panel-header">
+                <div class="watermark">TEAMS</div>
+                <h2 class="panel-title">QUALIFIED <span>PARTICIPANTS</span></h2>
+                <p class="panel-desc">Official list of clans accepted for the tournament.</p>
+            </div>
+
+            <div class="teams-display-grid" id="main-teams-grid">
+                <!-- Data loaded via JS -->
+                <div class="loading-wrap">
+                    <div class="spinner"></div>
+                    <p>Syncing Roster Data...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tournament Bracket -->
+        <section id="bracket" class="bracket-panel tab-content" style="display: none;">
+            <div class="panel-header">
+                <div class="watermark">CHALLENGE</div>
+                <h2 class="panel-title">COMPETITION <span>BRACKET</span></h2>
+                <p class="panel-desc">Tournament progress and upcoming matches.</p>
+            </div>
+
+            <div class="bracket-wrapper" id="bracket-display">
+                <!-- Bracket generated by JS -->
+                <div class="loading-wrap">
+                    <div class="spinner"></div>
+                    <p>Building Bracket Structure...</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="tourney-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 <span>Kurd RedM RP</span>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/tournament.js"></script>
+</body>
+
+</html>

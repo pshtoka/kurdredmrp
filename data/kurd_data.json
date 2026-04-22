@@ -1,0 +1,108 @@
+{
+    "categories": [
+        "GENERAL",
+        "POLICE",
+        "MEDIC",
+        "GANG"
+    ],
+    "category_icons": {
+        "GENERAL": "gavel",
+        "POLICE": "user-nurse",
+        "MEDIC": "suitcase-medical",
+        "GANG": "skull"
+    },
+    "rules": [
+        {
+            "id": 1,
+            "category": "GENERAL",
+            "title": "Respect Others",
+            "content": "You must respect everyone. No racism, discrimination, or severe toxicity allowed out of character.",
+            "severity": "High",
+            "punishment": "Perm Ban",
+            "customIcon": "",
+            "imageUrl": ""
+        },
+        {
+            "id": 2,
+            "category": "GENERAL",
+            "title": "Fail Roleplay",
+            "content": "Breaking character or speaking OOC during RP scenarios is strictly forbidden. Always stay in character.",
+            "severity": "Medium",
+            "punishment": "Warning",
+            "customIcon": "",
+            "imageUrl": ""
+        },
+        {
+            "id": 3,
+            "category": "GANG",
+            "title": "Random Deathmatch (RDM)",
+            "content": "Attacking or killing someone without proper roleplay initiation is forbidden.",
+            "severity": "Critical",
+            "punishment": "Temp Ban",
+            "customIcon": "",
+            "imageUrl": ""
+        },
+        {
+            "id": 4,
+            "category": "POLICE",
+            "title": "Fear RP & Value of Life",
+            "content": "You must value your life unconditionally. If someone aims a gun at your head, you must surrender.",
+            "severity": "High",
+            "punishment": "Warning",
+            "customIcon": "",
+            "imageUrl": ""
+        }
+    ],
+    "features": [
+        {
+            "id": 1,
+            "title": "REALISTIC ECONOMY",
+            "desc": "A dynamic player-driven economy. Earn money through jobs, trading, and illegal activities.",
+            "icon": "coins"
+        },
+        {
+            "id": 2,
+            "title": "CRIMINAL UNDERWORLD",
+            "desc": "Join or create gangs, rob banks, and dominate the criminal underworld in a fully dynamic gang war system.",
+            "icon": "skull"
+        },
+        {
+            "id": 3,
+            "title": "LEGAL JOBS",
+            "desc": "Work as a Sheriff, Doctor, or Merchant. Every role is essential to the community.",
+            "icon": "briefcase"
+        }
+    ],
+    "staff": [
+        {
+            "id": 1,
+            "name": "DILON",
+            "role": "OWNER",
+            "desc": "Founder & Lead Developer",
+            "status": "online"
+        }
+    ],
+    "alerts": [
+        {
+            "id": 1,
+            "text": "Welcome to the new premium Kurd RedM RP experience! Enjoy your stay.",
+            "status": "active"
+        }
+    ],
+    "hero": {
+        "topTitle": "WELCOME TO",
+        "highlightTitle": "KURD REDM",
+        "subtitle": "Experience the most immersive Kurdish Red Dead Redemption 2 roleplay server.\nCreate your story, build your legacy, and live the Wild West.",
+        "btnText": "JOIN SERVER NOW",
+        "btnLink": "redm:\/\/connect\/q9zjkp"
+    },
+    "server_stats": {
+        "jobs": "20+",
+        "scripts": "50+",
+        "members": "200+",
+        "police": "5",
+        "medics": "3",
+        "gangs": "12"
+    },
+    "tournaments": []
+}
